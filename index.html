@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio Varela Contadores</title>
+<meta name="description" content="Estudio contable en Balvanera, CABA. Monotributo, responsables inscriptos, sociedades y sueldos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an accounting firm, exact and calm, the reader's money first
+   IDEA the ledger: ruled columns, a red margin line, figures in fountain-pen blue
+   PICTURE a live monotributo ladder: every category drawn to its billing cap, your billing marked across it
+   COLOUR white ground, ink black, fountain-pen blue for figures, ledger red for the margin and limits
+   TYPE IBM Plex Serif 600 + IBM Plex Sans
+   LAYOUT modest title, calculator and ladder side by side in the first screen; phone: title, ladder, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#10131a,#eceef2);--mute:light-dark(#555b67,#a2a8b4);--blue:light-dark(#1c3faa,#7f9cff);--red:light-dark(#d9342b,#ff6a5f);--rule:light-dark(#dfe6f3,#1f2633);--panel:light-dark(#f6f8fc,#161a21);--line:light-dark(#dfe2e8,#2a303b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,.serif{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,48px)}
+h2{font-size:clamp(28px,3.2vw,38px)}
+h3{font-size:18px;margin:0;line-height:1.3}
+p{margin:0}
+.lead{font-size:17px;max-width:62ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:4px;font:600 16px "IBM Plex Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.pri{background:var(--blue);color:var(--bg)}
+.pri:hover{filter:brightness(1.12)}
+.sec{border-color:var(--ink);color:var(--ink);background:transparent}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px}
+.logo{font:600 20px "IBM Plex Serif",serif;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--red)}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:4px;font-weight:500}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding-bottom:0}
+.head .lead{margin-top:12px}
+.ledger{background:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);border:1px solid var(--line);border-radius:6px;position:relative;padding:22px 22px 22px 46px}
+.ledger::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2px solid var(--red);opacity:.7}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.lbl{display:block;font-weight:600;margin-bottom:8px}
+.f{margin-bottom:20px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;padding:0 10px}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.money{display:flex;align-items:center;border:1.5px solid light-dark(#b6bcc8,#3d4553);border-radius:4px;background:var(--bg)}
+.money span{padding:0 10px;color:var(--mute);font-weight:600}
+.money input{border:0;flex:1;font:600 18px "IBM Plex Sans",sans-serif;color:var(--blue);background:transparent;min-height:48px;width:100%;font-variant-numeric:tabular-nums}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:44px;margin:6px 0 0}
+.hint{font-size:14px;color:var(--mute)}
+.result{border-top:2px solid var(--ink);padding-top:14px;margin-top:6px}
+.result .cat{font:600 clamp(44px,6vw,72px)/1 "IBM Plex Serif",serif;color:var(--blue)}
+.result .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.result .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{color:var(--red);font-weight:600;margin-top:10px}
+.ladder{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:28px minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.lr .k{font:600 16px "IBM Plex Serif",serif;text-align:center}
+.lr .tr{position:relative;height:26px;background:var(--panel);border-radius:3px}
+.lr .bar{position:absolute;inset:0 auto 0 0;background:light-dark(#cfd8ee,#2a3554);border-radius:3px;transition:width .3s}
+.lr.on .bar{background:var(--blue)}
+.lr.on .k{color:var(--blue)}
+.lr.off{opacity:.45}
+.lr .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.lr.on .v{color:var(--ink);font-weight:600}
+.trk{position:relative}
+.mark{position:absolute;top:-8px;bottom:-8px;border-left:2px dashed var(--red);pointer-events:none;transition:left .3s}
+.mark span{position:absolute;top:-24px;transform:translateX(-50%);background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;white-space:nowrap}
+.mark.r span{transform:translateX(-100%)}
+.mark.l span{transform:none}
+.lhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;margin-bottom:34px}
+.lhead span{color:var(--mute);font-weight:400;font-size:14px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.s{border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:10px;align-content:start}
+.s .p{font:600 24px "IBM Plex Serif",serif;color:var(--blue);white-space:nowrap}
+.s .p small{font:500 14px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.s ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.venc{background:var(--panel)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--bg);border:1px solid var(--line)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.d{font:600 22px "IBM Plex Serif",serif;color:var(--blue);white-space:nowrap;width:1%}
+tr.next td{background:light-dark(#fff3f2,#2a1716)}
+tr.next td.d{color:var(--red)}
+tr.past td{color:var(--mute)}
+tr.past td.d{color:var(--mute)}
+.badge{font-size:13px;font-weight:600;color:var(--red);white-space:nowrap}
+.cont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cont p{color:var(--mute)}
+.cont strong{color:var(--ink);white-space:nowrap}
+select,textarea,.txt{font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#b6bcc8,#3d4553);border-radius:4px;min-height:48px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.head,.calc,.vgrid,.cont{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}.calc .lad{order:-1}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.ledger{padding-left:30px}.ledger::before{left:16px}.lr{grid-template-columns:24px minmax(0,1fr) 6.2em;gap:8px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap band" style="padding-block:8px">
+  <a class="logo" href="#inicio">Estudio Varela <span>·</span> Contadores</a>
+  <div class="links"><a href="#calculadora">Monotributo</a><a href="#servicios">Servicios</a><a href="#vencimientos">Vencimientos</a><a href="#contacto">Contacto</a></div>
+  <a class="btn pri" href="#contacto">Consultar</a>
+</div></nav>
+
+<header class="band" id="inicio">
+  <div class="wrap head">
+    <div>
+      <h1>Tus impuestos al día, explicados en números que se entienden.</h1>
+      <p class="lead">Estudio contable en Balvanera para monotributistas, profesionales y pymes. Abono mensual fijo, sin sorpresas, y un contador que te contesta el WhatsApp.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pri" href="#calculadora" style="flex:1 1 160px">Calcular mi categoría</a><a class="btn sec" href="#servicios" style="flex:1 1 160px">Ver abonos</a></div>
+  </div>
+</header>
+
+<section class="band" id="calculadora" style="padding-top:12px">
+  <div class="wrap ledger calc">
+    <div>
+      <div class="f"><span class="lbl" id="al">Tu actividad</span><div class="seg" id="act" role="group" aria-labelledby="al"><button type="button" aria-pressed="true" data-v="s">Servicios</button><button type="button" aria-pressed="false" data-v="b">Venta de bienes</button></div></div>
+      <div class="f"><label class="lbl" for="fac">Facturación mensual promedio</label><div class="money"><span>$</span><input id="fac" inputmode="numeric" value="1.450.000" autocomplete="off"></div><input type="range" id="rng" min="0" max="8000000" step="50000" value="1450000" aria-label="Ajustar facturación mensual"><p class="hint" id="anual"></p></div>
+      <div class="result" aria-live="polite">
+        <span class="hint">Te corresponde la categoría</span>
+        <div class="cat" id="cat">D</div>
+        <div class="row"><span>Cuota mensual estimada</span><b id="cuota"></b></div>
+        <div class="row"><span>Margen hasta el próximo tope</span><b id="marg"></b></div>
+        <p class="warn" id="warn"></p>
+      </div>
+    </div>
+    <div class="lad">
+      <div class="lhead">Escala del monotributo<span>Tope de facturación anual por categoría</span></div>
+      <div class="trk"><div class="ladder" id="lad"></div><div class="mark" id="mark"><span id="mlab">Vos</span></div></div>
+      <p class="note">Topes y cuotas de ejemplo para esta maqueta, no son los valores oficiales vigentes. Verificalos con el estudio antes de recategorizarte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2>Abonos mensuales</h2>
+    <p class="lead" style="margin-top:10px">Precio fijo por mes. La primera reunión, para ordenar tu situación, no se cobra.</p>
+    <div class="svc" id="svc"></div>
+    <p class="note">Abonos de ejemplo para esta maqueta.</p>
+  </div>
+</section>
+
+<section class="band venc" id="vencimientos">
+  <div class="wrap vgrid">
+    <div>
+      <h2 id="vt">Vencimientos del mes</h2>
+      <p class="lead" style="margin-top:10px">Te avisamos dos días antes de cada uno. El próximo está marcado en rojo.</p>
+    </div>
+    <div class="tbl"><table><thead><tr><th>Día</th><th>Obligación</th><th>Para quién</th></tr></thead><tbody id="vb"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="contacto">
+  <div class="wrap cont">
+    <div>
+      <h2>Contanos tu caso</h2>
+      <p class="lead" style="margin:10px 0 20px">Te respondemos en el día hábil con los pasos y el abono que te conviene.</p>
+      <p><strong>Av. Rivadavia 2650, 3° A</strong>, Balvanera, CABA.<br>Lunes a viernes de 9 a 18 h.<br>WhatsApp: <strong>11 5555-0154</strong><br>Email: <strong>consultas@estudiovarela.com.ar</strong></p>
+    </div>
+    <form id="cf" novalidate>
+      <div class="f"><label class="lbl" for="cs">Necesito ayuda con</label><select id="cs"></select></div>
+      <div class="f"><label class="lbl" for="cm">Contanos brevemente</label><textarea id="cm">Facturo servicios de diseño, quiero saber si me tengo que recategorizar.</textarea></div>
+      <div class="f"><label class="lbl" for="cn">Nombre</label><input class="txt" id="cn" autocomplete="name" placeholder="Nombre y apellido"></div>
+      <a class="btn pri" id="cwa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>Estudio Varela Contadores · Balvanera, CABA</span>
+  <span>Página de ejemplo: el estudio, sus datos, abonos y valores son ficticios.</span>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const C = [
+    ['A', 8000000, 32000, 32000], ['B', 12000000, 36000, 35000], ['C', 16800000, 42000, 40000], ['D', 20800000, 54000, 50000],
+    ['E', 24500000, 75000, 66000], ['F', 30700000, 95000, 82000], ['G', 36700000, 120000, 98000], ['H', 55700000, 300000, 230000],
+    ['I', 62400000, null, 380000], ['J', 71400000, null, 450000], ['K', 83000000, null, 520000]
+  ];
+  const SV = [
+    {n:'Monotributo', p:'$ 45.000', l:['Alta y recategorizaciones','Facturación y control de topes','Pago mensual por débito']},
+    {n:'Responsable inscripto', p:'$ 120.000', l:['IVA y Ganancias','Ingresos Brutos CABA','Libro IVA digital']},
+    {n:'Sociedades', p:'$ 280.000', l:['SAS y SRL','Balances y libros','Asesoría societaria']},
+    {n:'Sueldos', p:'$ 18.000', s:'por empleado', l:['Recibos y F.931','Altas y bajas','Liquidación final']}
+  ];
+  const V = [[5,'Autónomos','Profesionales inscriptos'],[9,'F.931 cargas sociales','Empleadores'],[13,'Ingresos Brutos CABA','Responsables inscriptos'],[20,'Monotributo, pago mensual','Monotributistas'],[22,'IVA, declaración jurada','Responsables inscriptos'],[25,'Ganancias, anticipo','Personas humanas']];
+  const st = {act:'s', m:1450000};
+  const money = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+  const short = n => n >= 1e6 ? '$ ' + (n / 1e6).toLocaleString('es-AR', {maximumFractionDigits:1}) + ' M' : money(n);
+  const maxTop = C[C.length - 1][1];
+
+  $('lad').innerHTML = C.map(c => `<div class="lr" data-k="${c[0]}"><span class="k">${c[0]}</span><span class="tr"><span class="bar" style="width:${(c[1] / maxTop * 100).toFixed(2)}%"></span></span><span class="v">${short(c[1])}</span></div>`).join('');
+
+  const calc = () => {
+    const y = st.m * 12;
+    const avail = C.filter(c => st.act === 'b' || c[2] !== null);
+    const cat = avail.find(c => y <= c[1]);
+    $('anual').textContent = 'Equivale a ' + money(y) + ' por año.';
+    for (const r of $('lad').children) {
+      const c = C.find(x => x[0] === r.dataset.k);
+      r.classList.toggle('on', !!cat && c[0] === cat[0]);
+      r.classList.toggle('off', st.act === 's' && c[2] === null);
+    }
+    const mk = $('mark'), track = $('lad').querySelector('.tr');
+    const ladRect = $('lad').getBoundingClientRect(), tr = track.getBoundingClientRect();
+    const pct = Math.min(1, y / maxTop);
+    const left = tr.left - ladRect.left + tr.width * pct;
+    mk.style.left = left + 'px';
+    mk.classList.toggle('r', pct > .8); mk.classList.toggle('l', pct < .12);
+    $('mlab').textContent = 'Vos: ' + short(y);
+    if (cat) {
+      $('cat').textContent = cat[0];
+      $('cuota').textContent = money(st.act === 's' ? cat[2] : cat[3]);
+      $('marg').textContent = money(cat[1] - y) + ' al año';
+      const pctUse = y / cat[1];
+      $('warn').textContent = pctUse > .9 ? 'Estás al ' + Math.round(pctUse * 100) + '% del tope: conviene revisar la próxima recategorización.' : '';
+    } else {
+      $('cat').textContent = 'RI';
+      $('cuota').textContent = 'No aplica';
+      $('marg').textContent = 'Superaste el tope';
+      $('warn').textContent = st.act === 's' ? 'Superás el tope para servicios. Te corresponde pasar a Responsable Inscripto: te ayudamos con el cambio.' : 'Superás el tope máximo. Te corresponde pasar a Responsable Inscripto.';
+    }
+  };
+  const fac = $('fac'), rng = $('rng');
+  fac.addEventListener('input', () => {
+    const n = +fac.value.replace(/\D/g, '') || 0;
+    st.m = Math.min(n, 99999999);
+    fac.value = st.m ? st.m.toLocaleString('es-AR') : '';
+    rng.value = Math.min(st.m, +rng.max);
+    calc();
+  });
+  rng.addEventListener('input', () => { st.m = +rng.value; fac.value = st.m.toLocaleString('es-AR'); calc(); });
+  $('act').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.act = b.dataset.v;
+    for (const c of $('act').children) c.setAttribute('aria-pressed', c === b);
+    calc();
+  });
+  const ro = new ResizeObserver(calc); ro.observe($('lad'));
+
+  $('svc').innerHTML = SV.map(s => `<div class="s"><h3>${s.n}</h3><span class="p">${s.p} <small>${s.s || 'por mes'}</small></span><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+  const now = new Date(), today = now.getDate();
+  const mes = new Intl.DateTimeFormat('es-AR', {month:'long'}).format(now);
+  $('vt').textContent = 'Vencimientos de ' + mes;
+  const nextI = V.findIndex(v => v[0] >= today);
+  $('vb').innerHTML = V.map((v, i) => `<tr class="${i === nextI ? 'next' : v[0] < today ? 'past' : ''}"><td class="d">${v[0]}</td><td>${v[1]}${i === nextI ? ' <span class="badge">· próximo</span>' : ''}</td><td>${v[2]}</td></tr>`).join('');
+
+  $('cs').innerHTML = ['Monotributo', 'Pasar a Responsable Inscripto', 'Armar una sociedad', 'Sueldos de empleados', 'Otra consulta'].map(x => `<option>${x}</option>`).join('');
+  const cw = () => { $('cwa').href = 'https://wa.me/5491155550154?text=' + encodeURIComponent('Hola, les escribo desde la web.\nTema: ' + $('cs').value + '\n' + $('cm').value.trim() + '\nNombre: ' + ($('cn').value.trim() || '-')); };
+  for (const id of ['cs', 'cm', 'cn']) $(id).addEventListener('input', cw);
+  $('cf').addEventListener('submit', e => e.preventDefault());
+  cw(); calc();
+}
+</script>
+</body>
+</html>
